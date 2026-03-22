@@ -205,3 +205,200 @@ $ ls -la ~/.gist
 - [Node.js archive downloads](https://nodejs.org/dist/)
 - [RubyGems](https://rubygems.org/)
 - [GitHub Gist](https://gist.github.com/)
+
+# Laboratory Work I - Homework
+
+## 1. Скачивание библиотеки boost
+```bash
+$ cd ~
+$ wget https://sourceforge.net/projects/boost/files/boost/1.69.0/boost_1_69_0.tar.gz
+```
+
+## 2. Разархивирование в директорию ~/boost_1_69_0
+```bash
+$ tar -xzf boost_1_69_0.tar.gz
+```
+
+## 3. Подсчет количества файлов в директории ~/boost_1_69_0 не включая вложенные директории
+```bash
+$ cd ~/boost_1_69_0
+$ find . -maxdepth 1 -type f | wc -l
+12
+```
+
+## 4. Подсчет количества файлов в директории ~/boost_1_69_0 включая вложенные директории
+```bash
+$ find . -type f | wc -l
+61191
+```
+
+## 5. Подсчет количества заголовочных файлов, .cpp файлов и остальных
+
+**Заголовочные файлы (.h, .hpp, .hxx):**
+```bash
+$ find . -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.hxx" \) | wc -l
+15208
+```
+
+**.cpp файлы:**
+```bash
+$ find . -type f -name "*.cpp" | wc -l
+13774
+```
+
+**Остальные файлы:**
+```bash
+$ find . -type f ! \( -name "*.h" -o -name "*.hpp" -o -name "*.hxx" -o -name "*.cpp" \) | wc -l
+32209
+```
+
+## 6. Поиск полного пути до файла any.hpp внутри библиотеки boost
+```bash
+$ find $(pwd) -name "any.hpp" -type f
+
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/fusion/algorithm/query/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/fusion/algorithm/query/detail/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/fusion/include/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/hana/fwd/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/hana/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/xpressive/detail/utility/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/proto/detail/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/spirit/home/support/algorithm/any.hpp
+/home/wowtt/wowtt/boost/BB/boost_1_69_0/boost/type_erasure/any.hpp
+```
+
+## 7. Поиск всех файлов, где упоминается последовательность boost::asio
+```bash
+$ grep -r "boost::asio" --include="*.{hpp,h,cpp,cxx}" .
+$ grep -r -l "boost::asio" --include="*.{hpp,h,cpp,cxx}" . | wc -l
+```
+
+## 8. Компиляция boost
+```bash
+$ cd ~/boost_1_69_0
+$ ./bootstrap.sh --prefix=~/boost-build
+$ ./b2
+/очень много строчек/
+```
+
+## 9. Перенос скомпилированных статических библиотек в ~/boost-libs
+```bash
+$ mkdir ~/boost-libs
+$ cp stage/lib/*.a ~/boost-libs/
+```
+
+## 10. Подсчет занимаемого дискового пространства каждым файлом
+```bash
+$ cd ~/boost-libs
+wowtt@LAPTOP-78USCNFN:~/boost-libs$ ls
+libboost_atomic.a     libboost_filesystem.a  libboost_math_tr1l.a             libboost_stacktrace_basic.a
+libboost_chrono.a     libboost_graph.a       libboost_prg_exec_monitor.a      libboost_stacktrace_noop.a
+libboost_container.a  libboost_iostreams.a   libboost_program_options.a       libboost_system.a
+libboost_context.a    libboost_math_c99.a    libboost_random.a                libboost_test_exec_monitor.a
+libboost_contract.a   libboost_math_c99f.a   libboost_regex.a                 libboost_timer.a
+libboost_date_time.a  libboost_math_c99l.a   libboost_serialization.a         libboost_unit_test_framework.a
+libboost_exception.a  libboost_math_tr1.a    libboost_stacktrace_addr2line.a  libboost_wave.a
+libboost_fiber.a      libboost_math_tr1f.a   libboost_stacktrace_backtrace.a  libboost_wserialization.a
+
+$ ls -la --block-size=MB *.a | sort -k5 -rh
+
+-rw-r--r-- 1 wowtt wowtt 5MB Mar 22 14:45 libboost_wave.a
+-rw-r--r-- 1 wowtt wowtt 4MB Mar 22 14:45 libboost_regex.a
+-rw-r--r-- 1 wowtt wowtt 3MB Mar 22 14:45 libboost_unit_test_framework.a
+-rw-r--r-- 1 wowtt wowtt 3MB Mar 22 14:45 libboost_test_exec_monitor.a
+-rw-r--r-- 1 wowtt wowtt 3MB Mar 22 14:45 libboost_math_tr1l.a
+-rw-r--r-- 1 wowtt wowtt 3MB Mar 22 14:45 libboost_math_tr1f.a
+-rw-r--r-- 1 wowtt wowtt 3MB Mar 22 14:45 libboost_math_tr1.a
+-rw-r--r-- 1 wowtt wowtt 2MB Mar 22 14:45 libboost_serialization.a
+-rw-r--r-- 1 wowtt wowtt 2MB Mar 22 14:45 libboost_program_options.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_wserialization.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_timer.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_system.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_stacktrace_noop.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_stacktrace_basic.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_stacktrace_backtrace.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_stacktrace_addr2line.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_random.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_prg_exec_monitor.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_math_c99l.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_math_c99f.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_math_c99.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_iostreams.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_graph.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_filesystem.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_fiber.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_exception.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_date_time.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_contract.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_context.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_container.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_chrono.a
+-rw-r--r-- 1 wowtt wowtt 1MB Mar 22 14:45 libboost_atomic.a
+
+$ ls -la *.a | awk '{print $5 "\t" $9}' | sort -n -r
+
+4695006 libboost_wave.a
+3267384 libboost_regex.a
+2795154 libboost_math_tr1.a
+2763388 libboost_math_tr1l.a
+2709544 libboost_math_tr1f.a
+2362508 libboost_test_exec_monitor.a
+2342156 libboost_unit_test_framework.a
+1611512 libboost_program_options.a
+1225992 libboost_serialization.a
+865128  libboost_graph.a
+811770  libboost_wserialization.a
+553092  libboost_math_c99.a
+473686  libboost_math_c99l.a
+457926  libboost_math_c99f.a
+423752  libboost_filesystem.a
+363834  libboost_iostreams.a
+337898  libboost_contract.a
+240214  libboost_chrono.a
+236194  libboost_fiber.a
+217064  libboost_prg_exec_monitor.a
+155374  libboost_date_time.a
+151024  libboost_container.a
+81174   libboost_random.a
+54232   libboost_timer.a
+23764   libboost_stacktrace_addr2line.a
+20576   libboost_context.a
+20442   libboost_stacktrace_backtrace.a
+13888   libboost_stacktrace_basic.a
+2830    libboost_stacktrace_noop.a
+2618    libboost_atomic.a
+1654    libboost_exception.a
+1436    libboost_system.a
+```
+
+## 11. Топ-10 самых "тяжелых" файлов
+```bash
+$ du -sh *.a | sort -rh | head -10
+
+4.5M    libboost_wave.a
+3.2M    libboost_regex.a
+2.7M    libboost_math_tr1l.a
+2.7M    libboost_math_tr1.a
+2.6M    libboost_math_tr1f.a
+2.3M    libboost_unit_test_framework.a
+2.3M    libboost_test_exec_monitor.a
+1.6M    libboost_program_options.a
+1.2M    libboost_serialization.a
+848K    libboost_graph.a
+
+$ for file in $(ls -S *.a | head -10); do size=$(du -h "$file" | cut -f1); echo -e "$size\t$file"; done
+
+4.5M    libboost_wave.a
+3.2M    libboost_regex.a
+2.7M    libboost_math_tr1.a
+2.7M    libboost_math_tr1l.a
+2.6M    libboost_math_tr1f.a
+2.3M    libboost_test_exec_monitor.a
+2.3M    libboost_unit_test_framework.a
+1.6M    libboost_program_options.a
+1.2M    libboost_serialization.a
+848K    libboost_graph.a
+
+```
+
