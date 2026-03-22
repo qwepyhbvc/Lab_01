@@ -272,6 +272,7 @@ $ find $(pwd) -name "any.hpp" -type f
 ```bash
 $ grep -r "boost::asio" --include="*.{hpp,h,cpp,cxx}" .
 $ grep -r -l "boost::asio" --include="*.{hpp,h,cpp,cxx}" . | wc -l
+0
 ```
 
 ## 8. Компиляция boost
@@ -279,7 +280,8 @@ $ grep -r -l "boost::asio" --include="*.{hpp,h,cpp,cxx}" . | wc -l
 $ cd ~/boost_1_69_0
 $ ./bootstrap.sh --prefix=~/boost-build
 $ ./b2
-/очень много строчек/
+/очень много строчек
+очень долго ждём/
 ```
 
 ## 9. Перенос скомпилированных статических библиотек в ~/boost-libs
