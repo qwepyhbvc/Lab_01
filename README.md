@@ -284,30 +284,29 @@ $ find $(pwd) -name "any.hpp" -type f
 
 ## 7. Поиск всех файлов, где упоминается последовательность boost::asio
 ```bash
-$ grep -r "boost::asio" . > grep_all.log 2>&1
 $ grep -r -l "boost::asio" . 2>/dev/null | wc -l
-1764
-$ head -20 grep_all.log
-[indexterm2 consume..basic_flat_buffer]sume]t_buffer;
-[indexterm2 operator=..basic_flat_buffer]operator=]uffer;
-[heading Description] to the next layer. timeout_socket.next_layer [*next_layer]]]r]]]imeout_socket]]]
-./libs/beast/doc/qbk/reference.qbk:Regardless of whether the asynchronous operation completes immediately or not, the handler will not be invoked from within this function. Invocation of the handler will be performed in a manner equivale] ]]o using boost::asio::io\_context::post().
-./libs/beast/doc/qbk/reference.qbk:Regardless of whether the asynchronous operation completes immediately or not, the handler will not be invoked from within this function. Invocation of the handler will be performed in a manner equivale] ]]o using boost::asio::io\_context::post().
-[indexterm2 protocol_type..basic_timeout_socket]tocol_type]rotocol >;
-./libs/beast/doc/qbk/reference.qbk:      boost::asio::post(
-./libs/beast/doc/qbk/reference.qbk:              boost::asio::error::operation_aborted, 0));
-./libs/beast/doc/qbk/reference.qbk:The use-case for this class is different than that of the `boost::asio::buffered_readstream`. It is designed to facilitate the use of `boost::asio::read_until`, and to allow buffers acquired during detection of handshakes to be made transparently available to callers. A hypothetical implementation of the buffered version of `boost::asio::ssl::stream::async_handshake` could make use of this wrapper.
-./libs/beast/doc/qbk/reference.qbk:* Transparently leave untouched input acquired in calls to `boost::asio::read_until` behind for subsequent callers.
-./libs/beast/doc/qbk/reference.qbk:          boost::asio::read_until(
-./libs/beast/doc/qbk/reference.qbk:Regardless of whether the asynchronous operation completes immediately or not, the handler will not be invoked from within this function. Invocation of the handler will be performed in a manner equivale] ]]o using `boost::asio::io_context::post`.
-./libs/beast/doc/qbk/reference.qbk:Regardless of whether the asynchronous operation completes immediately or not, the handler will not be invoked from within this function. Invocation of the handler will be performed in a manner equivale] ]]o using `boost::asio::io_context::post`.
-./libs/beast/doc/qbk/reference.qbk:If every buffer sequence in the view is a [*MutableBufferSequence], then `value_type` will be `boost::asio::mutable_buffer`. Otherwise, `value_type` will be `boost::asio::const_buffer`.
-[heading Description]nst& buffers);utable_buffer_sequence< BufferSequence >::value, boost::asio::mutable_buffer, boost::asio::const_buffer >::type
-````[''''&raquo;''' [link beast.ref.boost__beast__buffers_prefix.overload1 more...]]``
-````[''''&raquo;''' [link beast.ref.boost__beast__buffers_prefix.overload2 more...]]``
-[heading Description]t_buffer buffer);beast/core/buffers_prefix.hpp]
-[heading Description]ble_buffer buffer);ast/core/buffers_prefix.hpp]
-[section:boost__beast__buffers_suffix buffers_suffix]]convertible< typename std::iterator_traits< iter_type >::value_type, boost::asio::mutable_buffer >::value, boost::asio::mutable_buffer, boost::asio::const_buffer >::type;
+1476
+$ grep -r "boost::asio" . 2>/dev/null | head -20
+./tools/docca/include/docca/base-config.xsl:    <replace pattern="boost::asio::error" with=""/>
+./tools/cmake/test/mysql/main.cpp:    tcp_connection conn(boost::asio::system_executor{});
+./libs/outcome/doc/src/snippets/boost-only/asio_integration.cpp:namespace asio = boost::asio;
+./libs/outcome/doc/src/snippets/boost-only/asio_integration_1_70.cpp:namespace asio = boost::asio;
+./libs/beast/doc/qbk/08_design/3_websocket_zaphoyd.qbk:to a `boost::asio::ip::tcp::socket`. Callers can put such objects in a
+./libs/beast/doc/qbk/08_design/3_websocket_zaphoyd.qbk:__DynamicBuffer__ (modeled after `boost::asio::streambuf`).
+./libs/beast/doc/qbk/08_design/3_websocket_zaphoyd.qbk:the data finishes sending, in a manner identical to `boost::asio::async_write`.
+./libs/beast/doc/qbk/08_design/3_websocket_zaphoyd.qbk:already in `boost::asio` for receiving incoming connections resolving
+./libs/beast/doc/qbk/08_design/3_websocket_zaphoyd.qbk:`boost::asio::ssl::stream`) is connected, the `beast::websocket::stream`
+./libs/beast/doc/qbk/08_design/4_faq.qbk:    `boost::asio::ssl::stream` that you have already set up through Asio.
+./libs/beast/doc/qbk/08_design/4_faq.qbk:    (for example, a `boost::asio::ip::tcp::socket` or a
+./libs/beast/doc/qbk/08_design/4_faq.qbk:    `boost::asio::ssl::stream`). You establish your TLS connection using the
+./libs/beast/doc/qbk/03_core/_core.qbk:        namespace net = boost::asio;
+./libs/beast/doc/qbk/03_core/_core.qbk:`net` will be an alias for the `boost::asio` namespace.
+./libs/beast/doc/qbk/01_intro/_intro.qbk:[@boost:/doc/html/boost_asio/reference/spawn.html `boost::asio::spawn`],
+./libs/beast/doc/qbk/01_intro/_intro.qbk:[@boost:/doc/html/boost_asio/reference/ssl__stream.html `boost::asio::ssl::stream`],
+./libs/beast/doc/qbk/release_notes.qbk:  The namespace alias `net` is used throughout for `boost::asio`.
+./libs/beast/doc/qbk/07_concepts/DynamicBuffer.qbk:* `boost::asio::is_dynamic_buffer`
+./libs/beast/doc/html/beast/ref/boost__beast__basic_stream/connect/overload6.html:                      is empty, set to boost::asio::error::not_found. Otherwise,
+./libs/beast/test/beast/core/async_base.cpp:        struct op : base_type, boost::asio::coroutine
 ```
 
 ## 8. [Компиляция boost](https://github.com/qwepyhbvc/Lab_01/blob/main/b2_log)
